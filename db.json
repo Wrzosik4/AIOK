@@ -1,0 +1,29 @@
+{
+  "products": [
+    {
+      "id": 2,
+      "name": "Makaron",
+      "category": "Produkty suche",
+      "quantity": 5,
+      "unit": "szt.",
+      "expiration": "2027-06-15",
+      "dateAdded": "2026-12-18",
+      "minQuantity": 2,
+      "notes": "Spaghetti"
+    },
+    {
+      "name": "test",
+      "category": "jakas",
+      "quantity": 10,
+      "unit": "kg",
+      "expiration": "2026-12-30T00:00:00.000Z",
+      "dateAdded": "2026-12-20T12:08:13.248Z",
+      "minQuantity": 1,
+      "notes": "dodatkowe",
+      "id": 3
+    }
+  ],
+  "categories": [],
+  "shoppingItems": [],
+  "pantries": []
+}
