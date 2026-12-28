@@ -1,10 +1,12 @@
 import type {Product} from '../types/Product'
 
-import {useState} from "react"; 
+import {useState, useEffect} from "react"; 
 
 export default function AddProductForm(
-    {onAdd}: {
-        onAdd: (product: Omit<Product, 'id'>) => void
+    {onAdd, onUpdate, product}: {
+        onAdd: (product: Omit<Product, 'id'>) => void,
+        onUpdate: (product: Product) => void,
+        product: Product | null
     }
 ){
     const [name, setName] = useState('');
@@ -15,17 +17,47 @@ export default function AddProductForm(
     const [minQuantity, setMinQuantity] = useState(1);
     const [notes, setNotes] = useState('');
 
-    function handleSubmit(){
-        onAdd({
-            name,
-            category,
-            quantity,
-            unit,
-            expiration: new Date(expiration),
-            dateAdded: new Date(),
-            minQuantity,
-            notes
-        })
+    //wypelnienie formularza danymi edytowanego produktu
+    useEffect(() => {
+        if(product){
+            setName(product.name);
+            setCategory(product.category);
+            setQuantity(product.quantity);
+            setUnit(product.unit);
+            setExpiration(new Date(product.expiration).toISOString().split('T')[0]);
+            setMinQuantity(product.minQuantity);
+            setNotes(product.notes);
+        }
+    }, [product]);
+
+    function handleSubmit(e: React.FormEvent<HTMLFormElement>){
+        e.preventDefault();
+
+        if(product){
+            onUpdate({
+                id: product.id,
+                name,
+                category,
+                quantity,
+                unit,
+                expiration: new Date(expiration),
+                dateAdded: product.dateAdded,
+                minQuantity,
+                notes
+            });
+        }
+        else{
+            onAdd({
+                name,
+                category,
+                quantity,
+                unit,
+                expiration: new Date(expiration),
+                dateAdded: new Date(),
+                minQuantity,
+                notes
+            });
+        }
     }
 
     return(
@@ -73,7 +105,9 @@ export default function AddProductForm(
                     <input value={notes} onChange={e => setNotes(e.target.value)} />
                 </div>
                 
-                <button type="submit">Dodaj produkt</button>
+                <button type="submit">
+                    {product ? 'Zapisz zmiany' : 'Dodaj produkt'}
+                </button>
             </form>
         </>
     );
